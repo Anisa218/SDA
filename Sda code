@@ -1,0 +1,474 @@
+// File: Vehicle.java
+package com.mycompany.mavenproject11;
+
+public abstract class Vehicle {
+    public String name;
+    public double price;
+    public double mileage;
+    public int count;
+
+    public Vehicle(String name, double price, double mileage, int count) {
+        this.name = name;
+        this.price = price;
+        this.mileage = mileage;
+        this.count = count;
+    }
+
+    public abstract void view();
+}
+
+// File: Car.java
+package com.mycompany.mavenproject11;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Car extends Vehicle {
+    private static final List<Car> availableCars = new ArrayList<>();
+
+    public Car(String name, double price, double mileage, int count) {
+        super(name, price, mileage, count);
+    }
+
+    @Override
+    public void view() {
+        Scanner scanner = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("\n--- Car Menu ---");
+            System.out.println("Available Cars:");
+            if (availableCars.isEmpty()) {
+                System.out.println("(No cars available)");
+            } else {
+                for (Car car : availableCars) {
+                    System.out.println(car.name + " | Price: $" + car.price + " | Mileage: " + car.mileage + " | Count: " + car.count);
+                }
+            }
+
+            System.out.println("Type 'buy', 'rent' or 'back' to return to previous menu:");
+            String action = scanner.nextLine().trim().toLowerCase();
+
+            if (action.equals("back")) return;
+
+            if (!(action.equals("buy") || action.equals("rent"))) {
+                System.out.println("Invalid action. Try again.");
+                continue;
+            }
+
+            System.out.println("Enter car name:");
+            String carName = scanner.nextLine().trim();
+
+            boolean found = false;
+            for (Car c : availableCars) {
+                if (c.name.equalsIgnoreCase(carName)) {
+                    found = true;
+                    if (action.equals("rent")) {
+                        if (c.count > 0) {
+                            c.count--;
+                            System.out.println("Car rented successfully: " + c.name);
+                        } else {
+                            System.out.println("Sorry, the car is not available for rent.");
+                        }
+                    } else { // buy
+                        System.out.println("Car purchased successfully: " + c.name);
+                        // If needed, remove or reduce count when buying. Here we just acknowledge.
+                    }
+                    break;
+                }
+            }
+
+            if (!found) {
+                System.out.println("Car not found. Please check the name and try again.");
+            }
+        }
+    }
+
+    public static void addCar(Car car) {
+        availableCars.add(car);
+    }
+
+    public static List<Car> getAvailableCars() {
+        return availableCars;
+    }
+}
+
+// File: Truck.java
+package com.mycompany.mavenproject11;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Truck extends Vehicle {
+    private static final List<Truck> availableTrucks = new ArrayList<>();
+
+    public Truck(String name, double price, double mileage, int count) {
+        super(name, price, mileage, count);
+    }
+
+    @Override
+    public void view() {
+        Scanner scanner = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("\n--- Truck Menu ---");
+            System.out.println("Available Trucks:");
+            if (availableTrucks.isEmpty()) {
+                System.out.println("(No trucks available)");
+            } else {
+                for (Truck t : availableTrucks) {
+                    System.out.println(t.name + " | Price: $" + t.price + " | Mileage: " + t.mileage + " | Count: " + t.count);
+                }
+            }
+
+            System.out.println("Type 'buy', 'rent' or 'back' to return to previous menu:");
+            String action = scanner.nextLine().trim().toLowerCase();
+
+            if (action.equals("back")) return;
+
+            if (!(action.equals("buy") || action.equals("rent"))) {
+                System.out.println("Invalid action. Try again.");
+                continue;
+            }
+
+            System.out.println("Enter truck name:");
+            String truckName = scanner.nextLine().trim();
+
+            boolean found = false;
+            for (Truck t : availableTrucks) {
+                if (t.name.equalsIgnoreCase(truckName)) {
+                    found = true;
+                    if (action.equals("rent")) {
+                        if (t.count > 0) {
+                            t.count--;
+                            System.out.println("Truck rented successfully: " + t.name);
+                        } else {
+                            System.out.println("Sorry, the truck is not available for rent.");
+                        }
+                    } else { // buy
+                        System.out.println("Truck purchased successfully: " + t.name);
+                    }
+                    break;
+                }
+            }
+
+            if (!found) {
+                System.out.println("Truck not found. Please check the name and try again.");
+            }
+        }
+    }
+
+    public static void addTruck(Truck truck) {
+        availableTrucks.add(truck);
+    }
+
+    public static List<Truck> getAvailableTrucks() {
+        return availableTrucks;
+    }
+}
+
+// File: Customer.java
+package com.mycompany.mavenproject11;
+
+import java.util.Scanner;
+
+public class Customer {
+    public String name;
+    public String fatherName;
+    public String idCardNumber;
+    public String nationality;
+    public String email;
+    public String phoneNumber;
+
+    public void customerInfo() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter Customer Information:");
+
+        System.out.print("Name: ");
+        this.name = scanner.nextLine();
+
+        System.out.print("Father's Name: ");
+        this.fatherName = scanner.nextLine();
+
+        System.out.print("ID Card Number: ");
+        this.idCardNumber = scanner.nextLine();
+
+        System.out.print("Nationality: ");
+        this.nationality = scanner.nextLine();
+
+        System.out.print("Email: ");
+        this.email = scanner.nextLine();
+
+        System.out.print("Phone Number: ");
+        this.phoneNumber = scanner.nextLine();
+    }
+}
+
+// File: Owner.java
+package com.mycompany.mavenproject11;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Scanner;
+
+public class Owner {
+    public String name;
+    public String fatherName;
+    public String idCardNumber;
+    public String nationality;
+    public String email;
+    public String phoneNumber;
+
+    public void addCar() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter car name to add:");
+        String c = sc.nextLine();
+        Car.addCar(new Car(c, 0.0, 0.0, 1));
+        System.out.println("Addition successful.");
+    }
+
+    public void deleteCar() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter car name to delete:");
+        String a = sc.nextLine();
+        List<Car> cars = Car.getAvailableCars();
+        Car toRemove = null;
+        for (Car car : cars) {
+            if (car.name.equalsIgnoreCase(a)) {
+                toRemove = car;
+                break;
+            }
+        }
+        if (toRemove != null) {
+            cars.remove(toRemove);
+            System.out.println("Deletion successful.");
+        } else {
+            System.out.println("Car not found.");
+        }
+    }
+
+    public void addTruck() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter truck name to add:");
+        String b = sc.nextLine();
+        Truck.addTruck(new Truck(b, 0.0, 0.0, 1));
+        System.out.println("Addition successful.");
+    }
+
+    public void deleteTruck() {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter truck name to delete:");
+        String d = sc.nextLine();
+        List<Truck> trucks = Truck.getAvailableTrucks();
+        Truck toRemove = null;
+        for (Truck truck : trucks) {
+            if (truck.name.equalsIgnoreCase(d)) {
+                toRemove = truck;
+                break;
+            }
+        }
+        if (toRemove != null) {
+            trucks.remove(toRemove);
+            System.out.println("Deletion successful.");
+        } else {
+            System.out.println("Truck not found.");
+        }
+    }
+
+    public void ownerInfo() {
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.println("Enter Your Information:");
+
+        System.out.print("Name: ");
+        this.name = scanner.nextLine();
+
+        System.out.print("Father's Name: ");
+        this.fatherName = scanner.nextLine();
+
+        System.out.print("ID Card Number: ");
+        this.idCardNumber = scanner.nextLine();
+
+        System.out.print("Nationality: ");
+        this.nationality = scanner.nextLine();
+
+        System.out.print("Email: ");
+        this.email = scanner.nextLine();
+
+        System.out.print("Phone Number: ");
+        this.phoneNumber = scanner.nextLine();
+    }
+}
+
+// File: Showroom.java
+package com.mycompany.mavenproject11;
+
+import java.util.Scanner;
+
+public class Showroom {
+    private Customer customer;
+    private Owner owner;
+
+    private static final String ADMIN_USERNAME = "admin";
+    private static final String ADMIN_PASSWORD = "adminpass";
+
+    public Showroom() {
+        this.customer = new Customer();
+        this.owner = new Owner();
+    }
+
+    public static void displayMenu() {
+        Showroom showroom = new Showroom();
+        Scanner scanner = new Scanner(System.in);
+        boolean exitLoop = false;
+
+        System.out.println("Welcome to the Vehicle Showroom!");
+
+        while (!exitLoop) {
+            System.out.println("\nAre you a Customer or an Admin? (Type 'customer', 'admin', or 'exit' to quit): ");
+            String userType = scanner.nextLine().toLowerCase();
+
+            switch (userType) {
+                case "customer":
+                    System.out.println("Welcome, Customer!");
+                    showroom.customer.customerInfo();
+                    System.out.println("Select 'car', 'truck', or 'back' to return:");
+                    String vehicleType = scanner.nextLine().toLowerCase();
+
+                    if (vehicleType.equals("car")) {
+                        // Use a temporary Car instance to call view (view uses static list)
+                        if (Car.getAvailableCars().isEmpty()) {
+                            System.out.println("No cars available at the moment.");
+                        } else {
+                            Car.getAvailableCars().get(0).view();
+                        }
+                    } else if (vehicleType.equals("truck")) {
+                        if (Truck.getAvailableTrucks().isEmpty()) {
+                            System.out.println("No trucks available at the moment.");
+                        } else {
+                            Truck.getAvailableTrucks().get(0).view();
+                        }
+                    } else if (vehicleType.equals("back")) {
+                        break;
+                    } else {
+                        System.out.println("Invalid input. Please enter 'car', 'truck', or 'back'.");
+                    }
+                    break;
+
+                case "admin":
+                    System.out.println("Please log in as Admin.");
+                    System.out.print("Username: ");
+                    String username = scanner.nextLine();
+                    System.out.print("Password: ");
+                    String password = scanner.nextLine();
+
+                    if (username.equals(ADMIN_USERNAME) && password.equals(ADMIN_PASSWORD)) {
+                        System.out.println("Login successful as Admin.");
+                        showroom.owner.ownerInfo();
+                        System.out.println("Select 'car', 'truck', or 'back':");
+                        String adminChoice = scanner.nextLine().toLowerCase();
+
+                        if (adminChoice.equals("car")) {
+                            System.out.println("Select 'add', 'delete', or 'back':");
+                            String carAdminChoice = scanner.nextLine().toLowerCase();
+                            switch (carAdminChoice) {
+                                case "add":
+                                    showroom.owner.addCar();
+                                    break;
+                                case "delete":
+                                    showroom.owner.deleteCar();
+                                    break;
+                                case "back":
+                                    break;
+                                default:
+                                    System.out.println("Invalid input. Please enter 'add', 'delete', or 'back'.");
+                                    break;
+                            }
+                        } else if (adminChoice.equals("truck")) {
+                            System.out.println("Select 'add', 'delete', or 'back':");
+                            String truckAdminChoice = scanner.nextLine().toLowerCase();
+                            switch (truckAdminChoice) {
+                                case "add":
+                                    showroom.owner.addTruck();
+                                    break;
+                                case "delete":
+                                    showroom.owner.deleteTruck();
+                                    break;
+                                case "back":
+                                    break;
+                                default:
+                                    System.out.println("Invalid input. Please enter 'add', 'delete', or 'back'.");
+                                    break;
+                            }
+                        } else if (adminChoice.equals("back")) {
+                            break;
+                        } else {
+                            System.out.println("Invalid input. Please enter 'car', 'truck', or 'back'.");
+                        }
+                    } else {
+                        System.out.println("Login failed. You are treated as a Customer.");
+                    }
+                    break;
+
+                case "exit":
+                    exitLoop = true;
+                    break;
+
+                default:
+                    System.out.println("Invalid user type. Please select 'customer', 'admin', or 'exit'.");
+                    break;
+            }
+        }
+
+        System.out.println("Goodbye!");
+    }
+}
+
+// File: VMS.java
+package com.mycompany.mavenproject11;
+
+public class VMS {
+    public static void main(String[] args) {
+        // Initialize sample data
+        Car.addCar(new Car("Toyota Camry", 25000, 30.5, 3));
+        Car.addCar(new Car("Honda Civic", 22000, 28.8, 2));
+        Car.addCar(new Car("Toyota Corolla", 23000, 29.5, 4));
+        Car.addCar(new Car("Suzuki Grandi", 20000, 27.0, 1));
+        Car.addCar(new Car("Honda City", 24000, 31.0, 3));
+
+        Truck.addTruck(new Truck("Ford F-150", 35000, 20.5, 5));
+        Truck.addTruck(new Truck("Chevrolet Silverado", 33000, 19.8, 3));
+        Truck.addTruck(new Truck("Dodge Ram", 32000, 21.0, 2));
+
+        // Start showroom menu
+        Showroom.displayMenu();
+    }
+}
+
+// File: Main.java
+package com.mycompany.mavenproject11;
+
+import java.util.InputMismatchException;
+import java.util.Scanner;
+
+public class Main {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        try {
+            System.out.println("Enter an integer:");
+            int num = sc.nextInt();
+            int result = 15 / num;
+            System.out.println("Result is " + result);
+        } catch (InputMismatchException e) {
+            System.out.println("Input should be a valid integer.");
+        } catch (ArithmeticException e) {
+            System.out.println("It's an arithmetic exception (division by zero?).");
+        } catch (Exception e) {
+            System.out.println("An unexpected error occurred: " + e.getMessage());
+        } finally {
+            System.out.println("Program is closed.");
+        }
+    }
+}
